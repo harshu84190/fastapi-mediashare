@@ -4,7 +4,10 @@ from fastapi import Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
+from dotenv import load_dotenv
 import os
+
+load_dotenv()  # Must happen before os.getenv() calls below
 
 from .database import get_db
 from . import models, utils # Import your hashing logic from utils
